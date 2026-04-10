@@ -1,0 +1,23 @@
+service:
+  name: fusion-client
+  base_url: "http://[server]/MESService/WIPService.svc"
+  timeout_seconds: 30
+  retry_count: 3
+  interval_seconds: 60
+
+endpoints:
+  getCurrentDataByOperation: "/api/getCurrentDataByOperation"
+  getDataByOperationInsight: "/api/getDataByOperationInsight"
+  getMoAndOperationInfoByTime: "/api/getMoAndOperationInfoByTime"
+  getWipDataByTime: "/api/getWipDataByTime"
+  getDefectData: "/api/getDefectData"
+
+handlers:
+  database:
+    enabled: false
+  forwarder:
+    enabled: false
+
+logging:
+  level: info
+  format: json
