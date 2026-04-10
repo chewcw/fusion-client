@@ -1,0 +1,31 @@
+{
+  "ReturnCode": 0,
+  "ReturnMessage": "OK",
+  "ReturnObject": {
+    "Opration": "Assembly",
+    "StationList": [
+      {
+        "EquipmentCode": "RFA-500-01",
+        "EquipmentName": "Small Black Bean Assembly Machine",
+        "MoWIPDataList": [
+          {
+            "MoNumber": "5101-202512001",
+            "PartNo": "RM-2005",
+            "MO_TargetQty": 3000,
+            "MO_PassQty": 1900,
+            "MO_NG": 0,
+            "MO_Scrap": 100,
+            "MO_InTime": "2025-12-17T02:49:20+08:00",
+            "LatestLot_InTime": "2025-12-17T07:42:07+08:00",
+            "LatestLot_TargetQty": 2000,
+            "LatestLot_PassQty": 1900,
+            "LatestLot_NG": 0,
+            "LatestLot_Scrap": 100,
+            "Operator": "user01",
+            "Shift": "Day"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "ReturnCode": 0,
+  "ReturnMessage": "OK",
+  "ReturnObject": [
+    {
+      "MoNumber": "5101-202412007",
+      "MoStatus": "Running",
+      "ActualStartTime": "2024-12-17T19:42:07+08:00",
+      "ActualEndTime": "",
+      "PartNo": "RM-2005",
+      "Flag": null,
+      "OperationList": [
+        {
+          "OperationID": "abbf2532-bb86-4273-9787-297047842790",
+          "OperationName": "Compression-Type Wire Winding Station",
+          "OperationDesc": "Compression",
+          "OperationOrder": 1,
+          "OperationStdWT": 20,
+          "QtyPass": 400,
+          "QtyNG": 0,
+          "QtyScrapped": 210,
+          "EquipmentList": [
+            {
+              "EquipmentCode": "RFA-500-04",
+              "EquipmentDesc": "Winding Machine",
+              "EquipmentStdWT": "10",
+              "QtyPass": 1900,
+              "QtyNG": 0,
+              "QtyScrapped": 100
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

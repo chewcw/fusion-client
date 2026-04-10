@@ -1,0 +1,26 @@
+{
+  "ReturnCode": 0,
+  "ReturnMessage": "OK",
+  "ReturnObject": [
+    {
+      "MoNumber": "5101-202412007",
+      "Operation": "Assembly Station",
+      "Equipment": "RFA-500-04",
+      "DefectCode": "B2",
+      "DefectDesc": "Floating Tape (Critical)",
+      "Qty": 31,
+      "Cause": [
+        {
+          "CauseCode": "C",
+          "CauseDesc": "Single Leg Detected",
+          "CauseQty": 5
+        },
+        {
+          "CauseCode": "D",
+          "CauseDesc": "Non-Conductive",
+          "CauseQty": 26
+        }
+      ]
+    }
+  ]
+}

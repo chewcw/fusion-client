@@ -1,0 +1,24 @@
+{
+  "ReturnCode": 0,
+  "ReturnMessage": "OK",
+  "ReturnObject": [
+    {
+      "MoNumber": "5101-202512002",
+      "OperationName": "Assembly Process",
+      "OperationID": "abbf2532-bb86-4273-9787-297047842790",
+      "OperationDesc": null,
+      "PartNumber": "RM-2005",
+      "CheckedInQty": 1100,
+      "QtyPass": 1100,
+      "QtyNG": 0,
+      "TotalDefectQty": 0,
+      "TotalScrappedQty": 0,
+      "ReworkQty": 0,
+      "ReworkQtyPass": 0,
+      "ReworkQtyNG": 0,
+      "RemainingWT": 300,
+      "EstimatedWT": null,
+      "ScheduleOrder": 1
+    }
+  ]
+}
