@@ -16,7 +16,7 @@ test:
 	go test -v ./...
 
 run:
-	go run $(APP_DIR)
+	go run $(APP_DIR)/main.go
 
 clean:
 	rm -rf bin/
