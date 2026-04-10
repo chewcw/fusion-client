@@ -12,13 +12,13 @@ import (
 	"github.com/rs/zerolog"
 )
 
-type FusionServiceClient struct {
+type WipServiceClient struct {
 	httpClient *http.Client
 	cfg        *config.Config
 	logger     zerolog.Logger
 }
 
-func NewFusionServiceClient(cfg *config.Config, logger zerolog.Logger) *FusionServiceClient {
+func NewWipServiceClient(cfg *config.Config, logger zerolog.Logger) *WipServiceClient {
 	client := http.NewClient(
 		cfg.Service.BaseURL,
 		cfg.Service.GetTimeout(),
@@ -26,14 +26,14 @@ func NewFusionServiceClient(cfg *config.Config, logger zerolog.Logger) *FusionSe
 		http.WithLogger(logger),
 	)
 
-	return &FusionServiceClient{
+	return &WipServiceClient{
 		httpClient: client,
 		cfg:        cfg,
 		logger:     logger,
 	}
 }
 
-func (c *FusionServiceClient) GetCurrentDataByOperation(ctx context.Context, req request.GetCurrentDataByOperation) (*response.GetCurrentDataByOperationResponse, error) {
+func (c *WipServiceClient) GetCurrentDataByOperation(ctx context.Context, req request.GetCurrentDataByOperation) (*response.GetCurrentDataByOperationResponse, error) {
 	c.logger.Info().Str("endpoint", "getCurrentDataByOperation").Msg("calling API")
 
 	var resp response.GetCurrentDataByOperationResponse
@@ -47,7 +47,7 @@ func (c *FusionServiceClient) GetCurrentDataByOperation(ctx context.Context, req
 	return &resp, nil
 }
 
-func (c *FusionServiceClient) GetDataByOperationInsight(ctx context.Context, req request.GetDataByOperationInsight) (*response.GetDataByOperationInsightResponse, error) {
+func (c *WipServiceClient) GetDataByOperationInsight(ctx context.Context, req request.GetDataByOperationInsight) (*response.GetDataByOperationInsightResponse, error) {
 	c.logger.Info().Str("endpoint", "getDataByOperationInsight").Msg("calling API")
 
 	var resp response.GetDataByOperationInsightResponse
@@ -61,7 +61,7 @@ func (c *FusionServiceClient) GetDataByOperationInsight(ctx context.Context, req
 	return &resp, nil
 }
 
-func (c *FusionServiceClient) GetMoAndOperationInfoByTime(ctx context.Context, req request.GetMoAndOperationInfoByTime) (*response.GetMoAndOperationInfoByTimeResponse, error) {
+func (c *WipServiceClient) GetMoAndOperationInfoByTime(ctx context.Context, req request.GetMoAndOperationInfoByTime) (*response.GetMoAndOperationInfoByTimeResponse, error) {
 	c.logger.Info().Str("endpoint", "getMoAndOperationInfoByTime").Msg("calling API")
 
 	var resp response.GetMoAndOperationInfoByTimeResponse
@@ -75,7 +75,7 @@ func (c *FusionServiceClient) GetMoAndOperationInfoByTime(ctx context.Context, r
 	return &resp, nil
 }
 
-func (c *FusionServiceClient) GetWipDataByTime(ctx context.Context, req request.GetWipDataByTime) (*response.GetWipDataByTimeResponse, error) {
+func (c *WipServiceClient) GetWipDataByTime(ctx context.Context, req request.GetWipDataByTime) (*response.GetWipDataByTimeResponse, error) {
 	c.logger.Info().Str("endpoint", "getWipDataByTime").Msg("calling API")
 
 	var resp response.GetWipDataByTimeResponse
@@ -89,7 +89,7 @@ func (c *FusionServiceClient) GetWipDataByTime(ctx context.Context, req request.
 	return &resp, nil
 }
 
-func (c *FusionServiceClient) GetDefectData(ctx context.Context, req request.GetDefectData) (*response.GetDefectDataResponse, error) {
+func (c *WipServiceClient) GetDefectData(ctx context.Context, req request.GetDefectData) (*response.GetDefectDataResponse, error) {
 	c.logger.Info().Str("endpoint", "getDefectData").Msg("calling API")
 
 	var resp response.GetDefectDataResponse
@@ -103,10 +103,10 @@ func (c *FusionServiceClient) GetDefectData(ctx context.Context, req request.Get
 	return &resp, nil
 }
 
-func (c *FusionServiceClient) Close() {
+func (c *WipServiceClient) Close() {
 	c.httpClient.Close()
 }
 
-func (c *FusionServiceClient) GetInterval() time.Duration {
+func (c *WipServiceClient) GetInterval() time.Duration {
 	return time.Duration(c.cfg.Service.IntervalSeconds) * time.Second
 }

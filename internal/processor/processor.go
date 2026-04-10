@@ -15,13 +15,13 @@ type Processor interface {
 }
 
 type PollingProcessor struct {
-	client    *services.FusionServiceClient
+	client    *services.WipServiceClient
 	dbHandler handlers.DataHandler
 	forwarder handlers.DataForwarder
 	interval  time.Duration
 }
 
-func NewPollingProcessor(client *services.FusionServiceClient, dbHandler handlers.DataHandler, forwarder handlers.DataForwarder) *PollingProcessor {
+func NewPollingProcessor(client *services.WipServiceClient, dbHandler handlers.DataHandler, forwarder handlers.DataForwarder) *PollingProcessor {
 	return &PollingProcessor{
 		client:    client,
 		dbHandler: dbHandler,
@@ -69,12 +69,12 @@ func (p *PollingProcessor) fetchAndProcess(ctx context.Context) error {
 }
 
 type EventDrivenProcessor struct {
-	client    *services.FusionServiceClient
+	client    *services.WipServiceClient
 	dbHandler handlers.DataHandler
 	forwarder handlers.DataForwarder
 }
 
-func NewEventDrivenProcessor(client *services.FusionServiceClient, dbHandler handlers.DataHandler, forwarder handlers.DataForwarder) *EventDrivenProcessor {
+func NewEventDrivenProcessor(client *services.WipServiceClient, dbHandler handlers.DataHandler, forwarder handlers.DataForwarder) *EventDrivenProcessor {
 	return &EventDrivenProcessor{
 		client:    client,
 		dbHandler: dbHandler,

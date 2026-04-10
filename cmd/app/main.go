@@ -24,7 +24,7 @@ func main() {
 
 	log.Info().Str("base_url", cfg.Service.BaseURL).Msg("starting fusion-client")
 
-	client := services.NewFusionServiceClient(cfg, log)
+	client := services.NewWipServiceClient(cfg, log)
 	defer client.Close()
 
 	dbHandler := handlers.NewStubDataHandler()
